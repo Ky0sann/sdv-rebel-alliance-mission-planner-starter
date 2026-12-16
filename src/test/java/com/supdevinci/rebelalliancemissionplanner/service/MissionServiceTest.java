@@ -3,6 +3,8 @@ package com.supdevinci.rebelalliancemissionplanner.service;
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionCrewExceedsLimitException;
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionVehiculeAlreadyDeployedException;
 import com.supdevinci.rebelalliancemissionplanner.exception.PlanetMissingException;
+import com.supdevinci.rebelalliancemissionplanner.exception.PersonMissingException;
+import com.supdevinci.rebelalliancemissionplanner.exception.VehicleMissingException;
 import com.supdevinci.rebelalliancemissionplanner.model.Mission;
 import com.supdevinci.rebelalliancemissionplanner.repository.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -50,6 +52,22 @@ public class MissionServiceTest {
             missionService.createMission("Mission 4", 999, 10, List.of(1, 5));
         });
         assertTrue(result.getMessage().contains("The planet is missing"));
+    }
+
+    @Test
+    public void refuserUneMissionAvecUnPersonnageInexistant() {
+        var result = assertThrows(PersonMissingException.class, () -> {
+            missionService.createMission("Mission 5", 1, 10, List.of(999));
+        });
+        assertTrue(result.getMessage().contains("The person is missing"));
+    }
+
+    @Test
+    public void refuserUneMissionAvecUnVaisseauInexistant() {
+        var result = assertThrows(VehicleMissingException.class, () -> {
+            missionService.createMission("Mission 6", 1, 999, List.of(1));
+        });
+        assertTrue(result.getMessage().contains("The vehicle is missing"));
     }
 
 }
