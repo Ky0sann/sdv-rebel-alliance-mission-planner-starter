@@ -6,10 +6,10 @@ import java.util.List;
 public class PersonMissingException extends MissionException{
 
     public PersonMissingException(String personName){
-        super("Le personnage suivant est introuvable : "+personName);
+        super("The person is missing : "+personName);
     }
 
     public PersonMissingException(List<String> missingPersonList){
-        super("Le personnage suivant est introuvable : "+missingPersonList);
+        super("The person is missing : "+missingPersonList);
     }
 }
