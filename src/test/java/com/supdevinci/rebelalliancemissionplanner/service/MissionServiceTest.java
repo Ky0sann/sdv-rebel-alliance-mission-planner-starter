@@ -5,6 +5,8 @@ import com.supdevinci.rebelalliancemissionplanner.exception.MissionVehiculeAlrea
 import com.supdevinci.rebelalliancemissionplanner.exception.PlanetMissingException;
 import com.supdevinci.rebelalliancemissionplanner.exception.PersonMissingException;
 import com.supdevinci.rebelalliancemissionplanner.exception.VehicleMissingException;
+import com.supdevinci.rebelalliancemissionplanner.exception.MissionNameMissingException;
+import com.supdevinci.rebelalliancemissionplanner.exception.MissionCrewEmptyException;
 import com.supdevinci.rebelalliancemissionplanner.model.Mission;
 import com.supdevinci.rebelalliancemissionplanner.repository.*;
 import org.junit.jupiter.api.BeforeEach;
@@ -70,4 +72,19 @@ public class MissionServiceTest {
         assertTrue(result.getMessage().contains("The vehicle is missing"));
     }
 
+    @Test
+    public void refuserUneMissionAvecUnNomVide() {
+        var result = assertThrows(MissionNameMissingException.class, () -> {
+            missionService.createMission("", 1, 10, List.of(1));
+        });
+        assertTrue(result.getMessage().contains("The mission name is missing"));
+    }
+
+    @Test
+    public void refuserUneMissionAvecUnEquipageVide() {
+        var result = assertThrows(MissionCrewEmptyException.class, () -> {
+            missionService.createMission("Mission 7", 1, 10, List.of());
+        });
+        assertTrue(result.getMessage().contains("The mission crew is empty"));
+    }
 }
