@@ -9,9 +9,11 @@ import com.supdevinci.rebelalliancemissionplanner.repository.MissionRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.PersonnageRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.PlaneteRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.VaisseauRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class MissionService {
 
     private final PlaneteRepository planetes;
