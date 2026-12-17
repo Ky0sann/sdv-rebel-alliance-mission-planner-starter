@@ -12,6 +12,8 @@ import com.supdevinci.rebelalliancemissionplanner.repository.VaisseauRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class MissionService {
@@ -41,6 +43,17 @@ public class MissionService {
         if (dejaEngage) {
             throw new MissionVehiculeAlreadyDeployedException(vaisseau.nom());
         }
+
+        List<Integer> personnagesRequis = vaisseau.personnagesRequis().orElse(List.of());
+        if (!personnagesRequis.isEmpty()) {
+            Set<Integer> idsEquipage = equipage.stream()
+                    .map(Personnage::id)
+                    .collect(Collectors.toSet());
+            if (personnagesRequis.stream().noneMatch(idsEquipage::contains)) {
+                throw new MissionCrewMissingRequiredCharacterException(vaisseau.nom());
+            }
+        }
+
         Mission mission = new Mission(missions.findAll().size() + 1, nom, planete, vaisseau, equipage);
         missions.save(mission);
         return mission;

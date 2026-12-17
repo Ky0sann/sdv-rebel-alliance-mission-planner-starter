@@ -2,6 +2,7 @@ package com.supdevinci.rebelalliancemissionplanner.service;
 
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionCrewEmptyException;
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionCrewExceedsLimitException;
+import com.supdevinci.rebelalliancemissionplanner.exception.MissionCrewMissingRequiredCharacterException;
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionNameMissingException;
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionVehiculeAlreadyDeployedException;
 import com.supdevinci.rebelalliancemissionplanner.exception.PersonMissingException;
@@ -29,14 +30,20 @@ public class MissionServiceTest {
 
     @Test
     public void accepterUneMissionAvecUnVaisseauDisponible() {
-        Mission mission = missionService.createMission("Mission 1", 1, 10, List.of(1, 5));
+        Mission mission = missionService.createMission("Mission 1", 1, 10, List.of(13, 5));
         assertEquals(mission, missionService.getMissionById(mission.id()));
         assertEquals(1, missionService.getAllMissions().size());
     }
 
     @Test
+    public void refuserUneMissionSansPersonnageRequis() {
+        assertThrows(MissionCrewMissingRequiredCharacterException.class,
+                () -> missionService.createMission("Mission 1", 1, 10, List.of(1, 5)));
+    }
+
+    @Test
     public void refuserUneMissionAvecUnVaisseauDejaEngage() {
-        Mission mission = missionService.createMission("Mission 1", 1, 10, List.of(1, 5));
+        Mission mission = missionService.createMission("Mission 1", 1, 10, List.of(13, 5));
         var result = assertThrows(MissionVehiculeAlreadyDeployedException.class, () -> {
             missionService.createMission("Mission 2", 1, 10, List.of(9, 13));
         });
