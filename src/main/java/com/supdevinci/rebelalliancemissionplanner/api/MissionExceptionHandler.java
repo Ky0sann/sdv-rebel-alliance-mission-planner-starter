@@ -28,14 +28,22 @@ public class MissionExceptionHandler {
         return logProblem(HttpStatus.NOT_FOUND, exception);
     }
 
-    @ExceptionHandler(MissionVehiculeAlreadyDeployedException.class)
-    public ProblemDetail handleVehiculeAlreadyDeployed(MissionVehiculeAlreadyDeployedException exception) {
+    @ExceptionHandler({MissionVehiculeAlreadyDeployedException.class,
+                     MissionLimitReachedException.class,
+                     MissionAlreadyCompletedException.class})
+    public ProblemDetail handleConflicts(MissionException exception) {
         return logProblem(HttpStatus.CONFLICT, exception);
     }
 
     @ExceptionHandler(MissionCrewMissingRequiredCharacterException.class)
     public ProblemDetail handleMissingRequiredCharacter(MissionCrewMissingRequiredCharacterException exception) {
         return logProblem(HttpStatus.BAD_REQUEST, exception);
+    }
+
+    @ExceptionHandler(MissionCrewExceedsLimitException.class)
+    public ProblemDetail handleCrewExceedsLimit(
+            MissionCrewExceedsLimitException exception) {
+        return logProblem(HttpStatus.valueOf(422), exception);
     }
 
     @ExceptionHandler(MissionException.class)

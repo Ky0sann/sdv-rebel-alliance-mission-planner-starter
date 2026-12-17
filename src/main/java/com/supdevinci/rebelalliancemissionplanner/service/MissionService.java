@@ -27,6 +27,7 @@ public class MissionService {
     private final MissionRepository missions;
     private static final Logger LOG = LoggerFactory.getLogger(MissionService.class);
 
+    private static final int MAX_MISSIONS_ACTIVES = 4;
 
     public MissionService(PlaneteRepository planetes, PersonnageRepository personnages, VaisseauRepository vaisseaux, MissionRepository missions) {
         this.planetes = planetes;
@@ -43,8 +44,17 @@ public class MissionService {
                 .map(id -> personnages.findById(id).orElseThrow(() -> new PersonMissingException("id=" + id)))
                 .toList();
 
-        boolean dejaEngage = missions.findAll().stream()
-                .anyMatch(mission -> mission.vaisseau().id() == vaisseau.id() && !mission.termine());
+        List<Mission> missionsActives = missions.findAll().stream()
+                .filter(mission -> !mission.termine())
+                .toList();
+
+        if (missionsActives .size() >= MAX_MISSIONS_ACTIVES) {
+            LOG.error("Erreur lors de la création de la mission. Le nombre maximum de missions actives a été atteint");
+            throw new MissionLimitReachedException(MAX_MISSIONS_ACTIVES);
+        }
+
+        boolean dejaEngage = missionsActives.stream()
+                .anyMatch(mission -> mission.vaisseau().id() == vaisseau.id());
 
         if (dejaEngage) {
             LOG.error("Erreur lors de la création de la mission. Le vaisseau sélectionné est eja déployé");
