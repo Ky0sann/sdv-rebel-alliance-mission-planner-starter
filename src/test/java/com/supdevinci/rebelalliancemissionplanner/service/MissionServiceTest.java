@@ -25,7 +25,7 @@ public class MissionServiceTest {
 
     @BeforeEach
     public void setUp() {
-        missionService = new MissionService(new PlaneteRepositoryInMemory(), new PersonnageRepositoryInMemory(), new VaisseauRepositoryInMemory(), new MissionRepositoryInMemory());
+        missionService = new MissionService(new PlaneteRepositoryInMemory(), new PersonnageRepositoryInMemory(), new VaisseauRepositoryInMemory(), new MissionRepositoryInMemory(), 4);
     }
 
     @Test

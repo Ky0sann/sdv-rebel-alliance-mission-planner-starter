@@ -13,6 +13,7 @@ import com.supdevinci.rebelalliancemissionplanner.repository.VaisseauRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.util.List;
 import java.util.Set;
@@ -27,13 +28,14 @@ public class MissionService {
     private final MissionRepository missions;
     private static final Logger LOG = LoggerFactory.getLogger(MissionService.class);
 
-    private static final int MAX_MISSIONS_ACTIVES = 4;
+    private final int maxMissionsActives;
 
-    public MissionService(PlaneteRepository planetes, PersonnageRepository personnages, VaisseauRepository vaisseaux, MissionRepository missions) {
+    public MissionService(PlaneteRepository planetes, PersonnageRepository personnages, VaisseauRepository vaisseaux, MissionRepository missions, @Value("${mission.max-missions-actives:4}") int maxMissionsActives) {
         this.planetes = planetes;
         this.personnages = personnages;
         this.vaisseaux = vaisseaux;
         this.missions = missions;
+        this.maxMissionsActives = maxMissionsActives;
     }
 
     public Mission createMission(String nom, int idPlanete, int idVaisseau, List<Integer> idEquipage) {
@@ -48,9 +50,9 @@ public class MissionService {
                 .filter(mission -> !mission.termine())
                 .toList();
 
-        if (missionsActives .size() >= MAX_MISSIONS_ACTIVES) {
+        if (missionsActives .size() >= maxMissionsActives) {
             LOG.error("Erreur lors de la création de la mission. Le nombre maximum de missions actives a été atteint");
-            throw new MissionLimitReachedException(MAX_MISSIONS_ACTIVES);
+            throw new MissionLimitReachedException(maxMissionsActives);
         }
 
         boolean dejaEngage = missionsActives.stream()

@@ -7,3 +7,4 @@ server:
 
 mission:
   exception-log-level: "${MISSION_EXCEPTION_LOG_LEVEL:WARN}"
+  max-missions-actives: 4
