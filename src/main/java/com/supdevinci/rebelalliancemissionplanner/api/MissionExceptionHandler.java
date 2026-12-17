@@ -33,6 +33,11 @@ public class MissionExceptionHandler {
         return logProblem(HttpStatus.CONFLICT, exception);
     }
 
+    @ExceptionHandler(MissionCrewMissingRequiredCharacterException.class)
+    public ProblemDetail handleMissingRequiredCharacter(MissionCrewMissingRequiredCharacterException exception) {
+        return logProblem(HttpStatus.BAD_REQUEST, exception);
+    }
+
     @ExceptionHandler(MissionException.class)
     public ProblemDetail handleInvalidMission(MissionException exception) {
         return logProblem(HttpStatus.BAD_REQUEST, exception);

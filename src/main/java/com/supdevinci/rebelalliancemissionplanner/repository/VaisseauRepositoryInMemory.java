@@ -6,6 +6,8 @@ import java.util.Optional;
 
 import com.supdevinci.rebelalliancemissionplanner.model.Vaisseau;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 // Fourni par le starter. Les noms (classes, attributs, méthodes, packages) ne sont pas imposés :
@@ -14,6 +16,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class VaisseauRepositoryInMemory implements VaisseauRepository {
 
+    private static final Logger LOG = LoggerFactory.getLogger(VaisseauRepositoryInMemory.class);
     private static final List<Vaisseau> VAISSEAUX = List.of(
             new Vaisseau(10, "Millennium Falcon", 6, Optional.of(new ArrayList<>(){{
                 add(13);
@@ -32,11 +35,13 @@ public class VaisseauRepositoryInMemory implements VaisseauRepository {
 
     @Override
     public List<Vaisseau> findAll() {
+        LOG.info("Recherche de tous les vaisseaux. Nombre de vaisseaux trouvés : {}", VAISSEAUX.size());
         return VAISSEAUX;
     }
 
     @Override
     public Optional<Vaisseau> findById(int id) {
+        LOG.info("Recherche du vaisseau id={}", id);
         return VAISSEAUX.stream().filter(v -> v.id() == id).findFirst();
     }
 }

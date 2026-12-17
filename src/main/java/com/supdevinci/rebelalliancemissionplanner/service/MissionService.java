@@ -9,6 +9,9 @@ import com.supdevinci.rebelalliancemissionplanner.repository.MissionRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.PersonnageRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.PlaneteRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.VaisseauRepository;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,6 +25,8 @@ public class MissionService {
     private final PersonnageRepository personnages;
     private final VaisseauRepository vaisseaux;
     private final MissionRepository missions;
+    private static final Logger LOG = LoggerFactory.getLogger(MissionService.class);
+
 
     public MissionService(PlaneteRepository planetes, PersonnageRepository personnages, VaisseauRepository vaisseaux, MissionRepository missions) {
         this.planetes = planetes;
@@ -31,6 +36,7 @@ public class MissionService {
     }
 
     public Mission createMission(String nom, int idPlanete, int idVaisseau, List<Integer> idEquipage) {
+        LOG.info(nom);
         Planete planete = planetes.findById(idPlanete).orElseThrow(() -> new PlanetMissingException("id=" + idPlanete));
         Vaisseau vaisseau = vaisseaux.findById(idVaisseau).orElseThrow(() -> new VehicleMissingException("id=" + idVaisseau));
         List<Personnage> equipage = idEquipage.stream()
@@ -41,6 +47,7 @@ public class MissionService {
                 .anyMatch(mission -> mission.vaisseau().id() == vaisseau.id());
 
         if (dejaEngage) {
+            LOG.error("Erreur lors de la création de la mission. Le vaisseau sélectionné est eja déployé");
             throw new MissionVehiculeAlreadyDeployedException(vaisseau.nom());
         }
 
@@ -50,20 +57,26 @@ public class MissionService {
                     .map(Personnage::id)
                     .collect(Collectors.toSet());
             if (personnagesRequis.stream().noneMatch(idsEquipage::contains)) {
+                LOG.error("Erreur lors de la création de la mission. Le vaisseau necessite un pilote spécifique qui n'est pas présent dans l'équipage");
                 throw new MissionCrewMissingRequiredCharacterException(vaisseau.nom());
             }
         }
 
         Mission mission = new Mission(missions.findAll().size() + 1, nom, planete, vaisseau, equipage);
         missions.save(mission);
+        LOG.info("La mission a été créée avec succès");
         return mission;
     }
 
     public List<Mission> getAllMissions() {
-        return missions.findAll();
+        LOG.info("Récupération de toutes les missions");
+        List<Mission> allMissions = missions.findAll();
+        LOG.debug("{} missions trouvées", allMissions.size());
+        return allMissions;
     }
 
     public Mission getMissionById(int id) {
+        LOG.info("Récupération de la mission avec l'id : " + id);
         return missions.findById(id).orElseThrow(() -> new MissionMissingException("id=" + id));
     }
 }

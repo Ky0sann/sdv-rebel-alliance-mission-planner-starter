@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import com.supdevinci.rebelalliancemissionplanner.model.Personnage;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 // Fourni par le starter. Les noms (classes, attributs, méthodes, packages) ne sont pas imposés :
@@ -12,6 +14,7 @@ import org.springframework.stereotype.Repository;
 // Extrait de SWAPI : les identifiants sont ceux de SWAPI.
 @Repository
 public class PersonnageRepositoryInMemory implements PersonnageRepository {
+    private static final Logger LOG = LoggerFactory.getLogger(PersonnageRepositoryInMemory.class);
 
     private static final List<Personnage> PERSONNAGES = List.of(
             new Personnage(1, "Luke Skywalker"),
@@ -26,11 +29,13 @@ public class PersonnageRepositoryInMemory implements PersonnageRepository {
 
     @Override
     public List<Personnage> findAll() {
+        LOG.info("Recherche de tous les personnages. Nombre de personnages trouvés : {}", PERSONNAGES.size());
         return PERSONNAGES;
     }
 
     @Override
     public Optional<Personnage> findById(int id) {
+        LOG.info("Recherche du personnage id={}", id);
         return PERSONNAGES.stream().filter(p -> p.id() == id).findFirst();
     }
 }

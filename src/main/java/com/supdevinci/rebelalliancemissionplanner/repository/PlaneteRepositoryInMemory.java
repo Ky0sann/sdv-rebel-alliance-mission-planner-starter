@@ -4,7 +4,10 @@ import java.util.List;
 import java.util.Optional;
 
 import com.supdevinci.rebelalliancemissionplanner.model.Planete;
+import com.supdevinci.rebelalliancemissionplanner.service.MissionService;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
 // Fourni par le starter. Les noms (classes, attributs, méthodes, packages) ne sont pas imposés :
@@ -12,6 +15,7 @@ import org.springframework.stereotype.Repository;
 // Extrait de SWAPI : les identifiants sont ceux de SWAPI.
 @Repository
 public class PlaneteRepositoryInMemory implements PlaneteRepository {
+    private static final Logger LOG = LoggerFactory.getLogger(PlaneteRepositoryInMemory.class);
 
     private static final List<Planete> PLANETES = List.of(
             new Planete(1, "Tatooine"),
@@ -26,6 +30,7 @@ public class PlaneteRepositoryInMemory implements PlaneteRepository {
 
     @Override
     public Optional<Planete> findById(int id) {
+        LOG.info("Recherche de la planète id={}", id);
         return PLANETES.stream().filter(p -> p.id() == id).findFirst();
     }
 }
