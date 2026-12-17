@@ -9,4 +9,5 @@ public interface MissionRepository {
     void save(Mission mission);
     Optional<Mission> findById(int id);
     List<Mission> findAll();
+    void defineMissionAsDone(int id);
 }

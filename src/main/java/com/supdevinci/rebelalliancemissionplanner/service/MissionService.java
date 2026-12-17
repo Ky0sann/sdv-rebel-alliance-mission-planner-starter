@@ -44,7 +44,7 @@ public class MissionService {
                 .toList();
 
         boolean dejaEngage = missions.findAll().stream()
-                .anyMatch(mission -> mission.vaisseau().id() == vaisseau.id());
+                .anyMatch(mission -> mission.vaisseau().id() == vaisseau.id() && !mission.termine());
 
         if (dejaEngage) {
             LOG.error("Erreur lors de la création de la mission. Le vaisseau sélectionné est eja déployé");
@@ -62,10 +62,15 @@ public class MissionService {
             }
         }
 
-        Mission mission = new Mission(missions.findAll().size() + 1, nom, planete, vaisseau, equipage);
+        Mission mission = new Mission(missions.findAll().size() + 1, nom, planete, vaisseau, equipage, false);
         missions.save(mission);
         LOG.info("La mission a été créée avec succès");
         return mission;
+    }
+
+    public void completeMission(int id) {
+        LOG.info("La mision avec l'id : " + id + " est terminée");
+        missions.defineMissionAsDone(id);
     }
 
     public List<Mission> getAllMissions() {

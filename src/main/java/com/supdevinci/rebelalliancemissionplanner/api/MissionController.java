@@ -47,4 +47,10 @@ public class MissionController {
                 .header("Location", "/api/missions/" + mission.id())
                 .body(MissionDTO.from(mission));
     }
+
+    @PostMapping("/{id}/complete")
+    public ResponseEntity<Void> completeMission(@PathVariable("id") int id) {
+        missionService.completeMission(id);
+        return ResponseEntity.ok().build();
+    }
 }

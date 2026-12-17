@@ -11,7 +11,8 @@ public record Mission(
         String nom,
         Planete planete,
         Vaisseau vaisseau,
-        List<Personnage> equipage) {
+        List<Personnage> equipage,
+        boolean termine) {
     public Mission {
         // BONUS : vérifier que le nom de la mission et l'équipage ne sont pas vides
         if (nom == null || nom.isBlank()) {
