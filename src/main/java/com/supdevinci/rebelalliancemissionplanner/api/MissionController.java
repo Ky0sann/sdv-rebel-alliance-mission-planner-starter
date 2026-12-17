@@ -51,6 +51,6 @@ public class MissionController {
     @PostMapping("/{id}/complete")
     public ResponseEntity<Void> completeMission(@PathVariable("id") int id) {
         missionService.completeMission(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

@@ -1,6 +1,7 @@
 package com.supdevinci.rebelalliancemissionplanner.repository;
 
 import com.supdevinci.rebelalliancemissionplanner.exception.MissionAlreadyCompletedException;
+import com.supdevinci.rebelalliancemissionplanner.exception.MissionMissingException;
 import com.supdevinci.rebelalliancemissionplanner.model.Mission;
 
 import org.slf4j.Logger;
@@ -36,15 +37,17 @@ public class MissionRepositoryInMemory implements MissionRepository {
         LOG.info("Marquage de la mission avec l'id : " + id + " comme terminée");
         Mission mission = missions.get(id);
 
-        if (mission.termine()) {
-            LOG.warn("La mission avec l'id : " + id + " est déjà terminée");
-            throw new MissionAlreadyCompletedException();
-        }
         if (mission != null) {
+            if (mission.termine()){
+                LOG.warn("La mission avec l'id : " + id + " est déjà terminée");
+                throw new MissionAlreadyCompletedException();
+            } 
             Mission missionTerminee = new Mission(mission.id(), mission.nom(), mission.planete(), mission.vaisseau(), mission.equipage(), true);
             missions.replace(id, missionTerminee);
-        } else {
+        }
+        else{
             LOG.warn("Aucune mission trouvée avec l'id : " + id);
+            throw new MissionMissingException();
         }
     }
 }

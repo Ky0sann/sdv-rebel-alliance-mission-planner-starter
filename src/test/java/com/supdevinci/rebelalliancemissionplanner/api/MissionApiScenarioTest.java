@@ -61,7 +61,7 @@ public class MissionApiScenarioTest {
 
         // Compléter la première mission avec le Falcon, puis créer une nouvelle mission avec le Falcon, ce qui devrait maintenant réussir
         mockMvc.perform(post(locationFalcon + "/complete"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNoContent());
 
         creerMission("Deuxième mission Falcon", 10, "Millennium Falcon", 6, 13, "Chewbacca")
                 .andExpect(status().isCreated());
