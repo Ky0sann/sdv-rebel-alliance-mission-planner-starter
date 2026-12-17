@@ -85,7 +85,7 @@ public class MissionServiceTest {
     @Test
     public void refuserUneMissionAvecUnNomVide() {
         var result = assertThrows(MissionNameMissingException.class, () -> {
-            missionService.createMission("", 1, 10, List.of(1));
+            missionService.createMission("", 1, 17, List.of(1));
         });
         assertTrue(result.getMessage().contains("The mission name is missing"));
     }
@@ -93,7 +93,7 @@ public class MissionServiceTest {
     @Test
     public void refuserUneMissionAvecUnEquipageVide() {
         var result = assertThrows(MissionCrewEmptyException.class, () -> {
-            missionService.createMission("Mission 7", 1, 10, List.of());
+            missionService.createMission("Mission 7", 1, 17, List.of());
         });
         assertTrue(result.getMessage().contains("The mission crew is empty"));
     }
