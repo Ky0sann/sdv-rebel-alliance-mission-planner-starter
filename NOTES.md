@@ -17,3 +17,7 @@ Cette stratégie suffit pour le socle, où les créations se font successivement
 
 ## ⭐ Bonus
 Une mission devrait seulement stocker que les identifiants et non les noms, car les nom peuvent être modifiés ou dupliqués ce qui peut créer une certaine confusion au niveau des données. Tandis que les identifiant eux sont uniques et fixes, permetant de référé directement vers une valeur précise, même si par derrière le nom a été modifié.   
+
+# Journée 2
+## Question de conception
+La liste des missions est un objet JSON. Si on voudrait ajouter un total ou une pagination, de nouveaux attributs "total" et "pageNumber" seront ajouter dans la response body.  

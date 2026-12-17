@@ -32,3 +32,73 @@ Les identifiants sont ceux de [SWAPI](https://swapi.dev). Les implémentations s
 > Les noms des classes, des attributs, des méthodes et des packages **ne sont pas imposés** : renommez, déplacez, complétez librement.
 
 Tout le reste (missions, règles métier, API, persistance, client SWAPI) est à écrire.
+
+
+# TP Jour 2
+## Documentation de l'API
+### GET /api/personnages
+Récupérer la liste des personnage
+Exemple curl : 
+
+curl -X 'GET' \
+  'http://localhost:8081/api/personnages' \
+  -H 'accept: */*'
+
+### GET /api/vaisseaux
+Récupérer la liste des vehicules
+Exemple curl : 
+
+curl -X 'GET' \
+  'http://localhost:8081/api/vaisseaux' \
+  -H 'accept: */*'
+
+### GET /api/planetes
+Récupérer la liste des planetes 
+Exemple curl : 
+
+curl -X 'GET' \
+  'http://localhost:8081/api/planetes' \
+  -H 'accept: */*'
+
+### GET /api/missions
+Récupérer la liste des missions
+Exemple curl : 
+
+curl -X 'GET' \
+  'http://localhost:8081/api/missions' \
+  -H 'accept: */*'
+
+### GET /api/missions/{id}
+Récupérer une mission par son identifiant
+Exemple curl : 
+
+curl -X 'GET' \
+  'http://localhost:8081/api/missions/1' \
+  -H 'accept: */*'
+
+### POST /api/missions
+Créer une nouvelle mission
+Exemple curl : 
+
+curl -X 'POST' \
+  'http://localhost:8081/api/missions' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "nom": "Reconnaissance de Yavin IV",
+  "planete": {
+    "id": 3,
+    "nom": "Yavin IV"
+  },
+  "vaisseau": {
+    "id": 12,
+    "nom": "X-wing",
+    "capacitePassagers": 0
+  },
+  "equipage": [
+    {
+      "id": 1,
+      "nom": "Luke Skywalker"
+    }
+  ]
+}'
