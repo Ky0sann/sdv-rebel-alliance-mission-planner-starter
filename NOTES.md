@@ -26,3 +26,5 @@ La liste des missions est un objet JSON. Si on voudrait ajouter un total ou une 
 Utiliser le code HTTP 409 (Conflict) lorsqu'un vaisseau est déjà engagé. La requête est valide, mais ne peut pas être traitée en raison de l'état actuel de la ressource.
 
 Utiliser le code HTTP 422 (Unprocessable Content) lorsque l'équipage dépasse la capacité du vaisseau. Le contenu et la syntaxe de la requête sont correctes, mais ne peut pas être traitée car elle enfreint une règle métier.
+
+On utilise POST /api/missions/{id}/complete plutôt que de laisser le client modifier le statut, parce que le serveur doit vérifier que la mission peut encore être terminée avant de libérer son vaisseau.
