@@ -19,5 +19,10 @@ Cette stratégie suffit pour le socle, où les créations se font successivement
 Une mission devrait seulement stocker que les identifiants et non les noms, car les nom peuvent être modifiés ou dupliqués ce qui peut créer une certaine confusion au niveau des données. Tandis que les identifiant eux sont uniques et fixes, permetant de référé directement vers une valeur précise, même si par derrière le nom a été modifié.   
 
 # Journée 2
-## Question de conception
+## Question de conception A
 La liste des missions est un objet JSON. Si on voudrait ajouter un total ou une pagination, de nouveaux attributs "total" et "pageNumber" seront ajouter dans la response body.  
+
+## Question de conception B
+Utiliser le code HTTP 409 (Conflict) lorsqu'un vaisseau est déjà engagé. La requête est valide, mais ne peut pas être traitée en raison de l'état actuel de la ressource.
+
+Utiliser le code HTTP 422 (Unprocessable Content) lorsque l'équipage dépasse la capacité du vaisseau. Le contenu et la syntaxe de la requête sont correctes, mais ne peut pas être traitée car elle enfreint une règle métier.
