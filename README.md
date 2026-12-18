@@ -102,3 +102,11 @@ curl -X 'POST' \
     }
   ]
 }'
+
+## Stockage des missions
+
+Dans `application.yml`, `mission.stockage` vaut `memory` par défaut. Avec `file`, les missions sont conservées après redémarrage. `mission.fichier` définit le chemin de sauvegarde (`./data/missions.json` par défaut).
+
+Le fichier JSON contient un tableau `missions` sous la forme `{"missions":[]}`. Chaque mission contient `id`, `nom`, `planete`, `vaisseau`, `equipage` et `termine`.
+
+Si le fichier est absent, l’application démarre avec une liste vide et crée le dossier et le fichier à la première sauvegarde.

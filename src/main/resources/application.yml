@@ -8,3 +8,5 @@ server:
 mission:
   exception-log-level: "${MISSION_EXCEPTION_LOG_LEVEL:WARN}"
   max-missions-actives: 4
+  stockage: "${MISSION_STOCKAGE:file}"
+  fichier: "${MISSION_FICHIER:./data/missions.json}"

@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "mission.stockage=memory")
 class MissionScenarioTest {
     @Autowired
     private MissionService missionService;
