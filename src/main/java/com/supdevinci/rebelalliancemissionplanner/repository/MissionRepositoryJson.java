@@ -7,7 +7,7 @@ import com.supdevinci.rebelalliancemissionplanner.repository.model.FichierMissio
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Repository;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,11 +17,11 @@ import java.util.*;
 @Repository
 @ConditionalOnProperty(name = "mission.stockage", havingValue = "file")
 public class MissionRepositoryJson implements MissionRepository {
-    private final ObjectMapper objectMapper;
+    private final JsonMapper mapper;
     private final Path filePath;
 
-    public MissionRepositoryJson(ObjectMapper objectMapper, @Value("${mission.fichier}") Path filePath) {
-        this.objectMapper = objectMapper;
+    public MissionRepositoryJson(JsonMapper mapper, @Value("${mission.fichier}") Path filePath) {
+        this.mapper = mapper;
         this.filePath = filePath;
     }
 
@@ -68,7 +68,7 @@ public class MissionRepositoryJson implements MissionRepository {
             return new ArrayList<>();
         }
 
-        FichierMissions fichier = objectMapper.readValue(
+        FichierMissions fichier = mapper.readValue(
                 filePath.toFile(), FichierMissions.class
         );
         return new ArrayList<>(fichier.missions());
@@ -91,7 +91,7 @@ public class MissionRepositoryJson implements MissionRepository {
             );
         }
 
-        objectMapper.writerWithDefaultPrettyPrinter()
+        mapper.writerWithDefaultPrettyPrinter()
                 .writeValue(filePath.toFile(), new FichierMissions(missions));
     }
 }
