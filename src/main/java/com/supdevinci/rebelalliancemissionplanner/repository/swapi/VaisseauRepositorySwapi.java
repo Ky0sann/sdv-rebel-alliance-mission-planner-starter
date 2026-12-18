@@ -2,7 +2,6 @@ package com.supdevinci.rebelalliancemissionplanner.repository.swapi;
 
 import com.supdevinci.rebelalliancemissionplanner.DTO.swapi.PageVaisseauSwapiDTO;
 import com.supdevinci.rebelalliancemissionplanner.DTO.swapi.VaisseauSwapiDTO;
-import com.supdevinci.rebelalliancemissionplanner.exception.SwapiTimeoutException;
 import com.supdevinci.rebelalliancemissionplanner.exception.SwapiUnavailableException;
 import com.supdevinci.rebelalliancemissionplanner.model.Vaisseau;
 import com.supdevinci.rebelalliancemissionplanner.repository.VaisseauRepository;
@@ -12,8 +11,6 @@ import org.springframework.stereotype.Repository;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-import java.net.SocketTimeoutException;
-import java.net.http.HttpTimeoutException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -46,12 +43,6 @@ public class VaisseauRepositorySwapi implements VaisseauRepository {
             return vaisseaux;
 
         } catch (RestClientException e) {
-            for (Throwable cause = e; cause != null; cause = cause.getCause()) {
-                if (cause instanceof SocketTimeoutException
-                        || cause instanceof HttpTimeoutException) {
-                    throw new SwapiTimeoutException(e);
-                }
-            }
             throw new SwapiUnavailableException(e);
         }
     }
