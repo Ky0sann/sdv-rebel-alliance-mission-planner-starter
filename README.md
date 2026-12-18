@@ -1,6 +1,8 @@
-# Rebel Alliance Mission Planner · Starter
+# Rebel Alliance Mission Planner
 
-Point de départ du TP du module M1. L'énoncé est fourni à part (TP jour 1, 2 et 3).
+Projet réalisé par Mathis Huard et Alla-Eddine Boukabou.
+
+Cette API permet de consulter le catalogue de l’Alliance rebelle, de créer des missions et de les clôturer. Les missions sont sauvegardées dans un fichier JSON et les vaisseaux proviennent par défaut de SWAPI.
 
 ## Technologies
 
@@ -17,31 +19,22 @@ mvnw.cmd spring-boot:run
 mvnw.cmd clean test
 ```
 
-## Ce que le starter fournit
+## Catalogue
 
-Le **catalogue écrit en dur** du jour 1, réparti selon les couches vues en cours :
+Les planètes et les personnages sont définis en mémoire. Pour choisir la source des vaisseaux, utiliser `VAISSEAUX_SOURCE` :
 
-| Type (`model`) | Contrat (`repository`) | Implémentation en dur (`repository`) |
-|---|---|---|
-| `Vaisseau` (id, nom, capacité de passagers) | `VaisseauRepository` | `VaisseauRepositoryInMemory` |
-| `Planete` (id, nom) | `PlaneteRepository` | `PlaneteRepositoryInMemory` |
-| `Personnage` (id, nom) | `PersonnageRepository` | `PersonnageRepositoryInMemory` |
+- `swapi` (par défaut) charge la première page de vaisseaux depuis SWAPI.
+- `memory` utilise le catalogue intégré et permet de lancer l’application sans accès à SWAPI.
 
-Les identifiants sont ceux de [SWAPI](https://swapi.dev). Les implémentations sont des beans Spring (`@Repository`) : il suffit de demander le contrat dans un constructeur.
+`SWAPI_BASE_URL` permet de changer l’adresse du service, par exemple pour utiliser un clone local. L’adresse par défaut est `https://swapi.dev/api`. Dans `application.yml`, `spring.http.clients.connect-timeout` vaut `1s` et `spring.http.clients.read-timeout` vaut `2s`.
 
-> Les noms des classes, des attributs, des méthodes et des packages **ne sont pas imposés** : renommez, déplacez, complétez librement.
-
-Tout le reste (missions, règles métier, API, persistance, client SWAPI) est à écrire.
-
-
-# TP Jour 2
 ## Documentation de l'API
 ### GET /api/personnages
 Récupérer la liste des personnage
 Exemple curl : 
 
 curl -X 'GET' \
-  'http://localhost:8081/api/personnages' \
+  'http://localhost:8080/api/personnages' \
   -H 'accept: */*'
 
 ### GET /api/vaisseaux
@@ -49,7 +42,7 @@ Récupérer la liste des vehicules
 Exemple curl : 
 
 curl -X 'GET' \
-  'http://localhost:8081/api/vaisseaux' \
+  'http://localhost:8080/api/vaisseaux' \
   -H 'accept: */*'
 
 ### GET /api/planetes
@@ -57,7 +50,7 @@ Récupérer la liste des planetes
 Exemple curl : 
 
 curl -X 'GET' \
-  'http://localhost:8081/api/planetes' \
+  'http://localhost:8080/api/planetes' \
   -H 'accept: */*'
 
 ### GET /api/missions
@@ -65,7 +58,7 @@ Récupérer la liste des missions
 Exemple curl : 
 
 curl -X 'GET' \
-  'http://localhost:8081/api/missions' \
+  'http://localhost:8080/api/missions' \
   -H 'accept: */*'
 
 ### GET /api/missions/{id}
@@ -73,7 +66,7 @@ Récupérer une mission par son identifiant
 Exemple curl : 
 
 curl -X 'GET' \
-  'http://localhost:8081/api/missions/1' \
+  'http://localhost:8080/api/missions/1' \
   -H 'accept: */*'
 
 ### POST /api/missions
@@ -81,7 +74,7 @@ Créer une nouvelle mission
 Exemple curl : 
 
 curl -X 'POST' \
-  'http://localhost:8081/api/missions' \
+  'http://localhost:8080/api/missions' \
   -H 'accept: */*' \
   -H 'Content-Type: application/json' \
   -d '{
@@ -103,9 +96,18 @@ curl -X 'POST' \
   ]
 }'
 
+### POST /api/missions/{id}/complete
+
+Clôture une mission active et libère son vaisseau.
+
+curl -X 'POST' \
+  'http://localhost:8080/api/missions/1/complete' \
+  -H 'accept: */*'
+
+
 ## Stockage des missions
 
-Dans `application.yml`, `mission.stockage` vaut `memory` par défaut. Avec `file`, les missions sont conservées après redémarrage. `mission.fichier` définit le chemin de sauvegarde (`./data/missions.json` par défaut).
+`MISSION_STOCKAGE` sélectionne le stockage des missions. La valeur par défaut, `file`, conserve les missions après redémarrage. La valeur `memory` les conserve jusqu’à l’arrêt de l’application. `MISSION_FICHIER` permet de changer le chemin de sauvegarde, qui vaut `./data/missions.json` par défaut. La limite de missions actives est fixée à 4 par `mission.max-missions-actives` dans `application.yml`.
 
 Le fichier JSON contient un tableau `missions` sous la forme `{"missions":[]}`. Chaque mission contient `id`, `nom`, `planete`, `vaisseau`, `equipage` et `termine`.
 
