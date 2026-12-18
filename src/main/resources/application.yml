@@ -1,6 +1,10 @@
 spring:
   application:
     name: rebel-alliance-mission-planner-starter
+  http:
+    clients:
+      connect-timeout: 1s
+      read-timeout: 2s
 
 server:
   port: 8080
@@ -10,3 +14,9 @@ mission:
   max-missions-actives: 4
   stockage: "${MISSION_STOCKAGE:file}"
   fichier: "${MISSION_FICHIER:./data/missions.json}"
+
+vaisseaux:
+  source: "${VAISSEAUX_SOURCE:swapi}"
+
+swapi:
+  base-url: "${SWAPI_BASE_URL:https://swapi.dev/api}"
