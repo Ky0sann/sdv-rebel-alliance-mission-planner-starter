@@ -49,10 +49,10 @@ public class VaisseauRepositorySwapi implements VaisseauRepository {
             for (Throwable cause = e; cause != null; cause = cause.getCause()) {
                 if (cause instanceof SocketTimeoutException
                         || cause instanceof HttpTimeoutException) {
-                    throw new SwapiTimeoutException();
+                    throw new SwapiTimeoutException(e);
                 }
             }
-            throw new SwapiUnavailableException();
+            throw new SwapiUnavailableException(e);
         }
     }
 
