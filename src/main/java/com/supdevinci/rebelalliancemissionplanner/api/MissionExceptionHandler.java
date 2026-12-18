@@ -51,6 +51,14 @@ public class MissionExceptionHandler {
         return logProblem(HttpStatus.BAD_REQUEST, exception);
     }
 
+    @ExceptionHandler({
+        SwapiUnavailableException.class,
+        SwapiTimeoutException.class
+    })
+    public ProblemDetail handleSwapiUnavailable(MissionException exception) {
+        return logProblem(HttpStatus.SERVICE_UNAVAILABLE, exception);
+    }
+
     private ProblemDetail logProblem(HttpStatus status, MissionException exception) {
         log.atLevel(exceptionLogLevel).log("HTTP {}: {} - {}",
                 status.value(),
