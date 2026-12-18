@@ -8,7 +8,9 @@ import com.supdevinci.rebelalliancemissionplanner.exception.MissionVehiculeAlrea
 import com.supdevinci.rebelalliancemissionplanner.exception.PersonMissingException;
 import com.supdevinci.rebelalliancemissionplanner.exception.PlanetMissingException;
 import com.supdevinci.rebelalliancemissionplanner.exception.VehicleMissingException;
+import com.supdevinci.rebelalliancemissionplanner.exception.MissionLimitReachedException;
 import com.supdevinci.rebelalliancemissionplanner.model.Mission;
+import com.supdevinci.rebelalliancemissionplanner.repository.MissionRepository;
 import com.supdevinci.rebelalliancemissionplanner.repository.MissionRepositoryInMemory;
 import com.supdevinci.rebelalliancemissionplanner.repository.PersonnageRepositoryInMemory;
 import com.supdevinci.rebelalliancemissionplanner.repository.PlaneteRepositoryInMemory;
@@ -19,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 public class MissionServiceTest {
     private MissionService missionService;
@@ -122,5 +125,26 @@ public class MissionServiceTest {
         List<Mission> missions = missionService.getAllMissions();
         assertEquals(3, missions.size());
         assertTrue(missions.containsAll(List.of( mission1, mission2, mission3)));
+    }
+
+    @Test
+    void refuserUneNouvelleMissionQuandLaLimiteConfigureeEstAtteinte() {
+        Mission missionActive = missionService.createMission("Patrouille Falcon", 1, 10, List.of(13));
+
+        MissionRepository depot = mock(MissionRepository.class);
+        when(depot.findAll()).thenReturn(List.of(missionActive));
+
+        MissionService service = new MissionService(
+                new PlaneteRepositoryInMemory(),
+                new PersonnageRepositoryInMemory(),
+                new VaisseauRepositoryInMemory(),
+                depot,
+                1
+        );
+
+        assertThrows(MissionLimitReachedException.class, () ->
+                service.createMission("Patrouille X-wing", 1, 12, List.of(1)));
+
+        verify(depot, never()).save(any(Mission.class));
     }
 }
